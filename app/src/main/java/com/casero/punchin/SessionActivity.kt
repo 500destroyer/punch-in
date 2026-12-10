@@ -49,6 +49,7 @@ class SessionActivity : Activity(), AudioEngine.Listener {
     private lateinit var engine: AudioEngine
     private lateinit var wave: WaveformView
     private lateinit var timeText: TextView
+    private lateinit var titleText: TextView
     private lateinit var infoText: TextView
     private lateinit var meter: ProgressBar
     private lateinit var playBtn: Button
@@ -101,7 +102,28 @@ class SessionActivity : Activity(), AudioEngine.Listener {
         LinearLayout.LayoutParams(w, h, weight).apply { setMargins(dp(m.toFloat()), dp(m.toFloat()), dp(m.toFloat()), dp(m.toFloat())) }
 
     private fun buildUi() {
-        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(8f), dp(4f), dp(8f), dp(8f)) }
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val header = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        header.addView(Button(this).apply {
+            text = "‹"; textSize = 26f; setTextColor(Color.WHITE); setBackgroundColor(Color.TRANSPARENT)
+            setOnClickListener { finish() }
+        }, LinearLayout.LayoutParams(dp(48f), dp(48f)))
+        titleText = TextView(this).apply {
+            text = s.name; textSize = 18f; setTextColor(Color.WHITE); maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        }
+        header.addView(titleText, LinearLayout.LayoutParams(0, -2, 1f))
+        header.addView(Button(this).apply {
+            text = "⚙"; textSize = 22f; setTextColor(Color.WHITE); setBackgroundColor(Color.TRANSPARENT)
+            setOnClickListener { v ->
+                android.widget.PopupMenu(this@SessionActivity, v).apply {
+                    menu.add(0, 1, 0, "Ajustes de grabación")
+                    menu.add(0, 2, 0, "Renombrar sesión")
+                    setOnMenuItemClickListener { onOptionsItemSelected(it) }
+                }.show()
+            }
+        }, LinearLayout.LayoutParams(dp(48f), dp(48f)))
+        root.addView(header)
         timeText = TextView(this).apply {
             textSize = 30f; typeface = Typeface.MONOSPACE; setTextColor(Color.WHITE); gravity = Gravity.CENTER
         }
@@ -143,6 +165,7 @@ class SessionActivity : Activity(), AudioEngine.Listener {
         root.addView(bottom, lp(-1, -2, m = 0))
 
         setContentView(root)
+        root.padForSystemBars(8f)
         refreshTracks()
         refreshInputs()
         updateButtons()
@@ -441,7 +464,7 @@ class SessionActivity : Activity(), AudioEngine.Listener {
             2 -> {
                 val et = EditText(this).apply { setText(s.name); setSelection(text.length) }
                 AlertDialog.Builder(this).setTitle("Nombre de la sesión").setView(et)
-                    .setPositiveButton("OK") { _, _ -> s.name = et.text.toString().ifBlank { s.name }; title = s.name; s.saveMeta() }
+                    .setPositiveButton("OK") { _, _ -> s.name = et.text.toString().ifBlank { s.name }; title = s.name; titleText.text = s.name; s.saveMeta() }
                     .setNegativeButton("Cancelar", null).show()
             }
         }

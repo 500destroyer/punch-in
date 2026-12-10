@@ -86,3 +86,14 @@ fun nativeSampleRate(ctx: Context): Int {
 }
 
 fun Context.dp(v: Float): Int = (v * resources.displayMetrics.density + 0.5f).toInt()
+
+/** Desde Android 15 la app dibuja bajo las barras del sistema: aplicamos sus márgenes como padding. */
+fun android.view.View.padForSystemBars(extraDp: Float = 8f) {
+    val extra = context.dp(extraDp)
+    setOnApplyWindowInsetsListener { v, insets ->
+        val b = insets.getInsets(android.view.WindowInsets.Type.systemBars() or android.view.WindowInsets.Type.displayCutout())
+        v.setPadding(b.left + extra, b.top + extra / 2, b.right + extra, b.bottom + extra)
+        insets
+    }
+    requestApplyInsets()
+}

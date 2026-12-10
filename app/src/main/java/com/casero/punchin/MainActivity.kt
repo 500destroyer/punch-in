@@ -38,6 +38,10 @@ class MainActivity : Activity() {
             setBackgroundResource(R.drawable.btn_rec); stateListAnimator = null
             setOnClickListener { pick() }
         }
+        root.addView(TextView(this).apply {
+            text = "PUNCH IN"; textSize = 26f; setTextColor(Color.WHITE)
+            typeface = android.graphics.Typeface.DEFAULT_BOLD; setPadding(0, dp(6f), 0, dp(12f))
+        })
         root.addView(importBtn, LinearLayout.LayoutParams(-1, dp(60f)))
         root.addView(TextView(this).apply {
             text = "Desde Telegram: en el audio pulsa ⋮ → Compartir → PUNCH IN, o guárdalo en Descargas y pulsa Importar"
@@ -52,6 +56,7 @@ class MainActivity : Activity() {
         list = ListView(this).apply { dividerHeight = dp(1f) }
         root.addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
+        root.padForSystemBars(12f)
         list.setOnItemClickListener { _, _, pos, _ -> open(items[pos].first) }
         list.setOnItemLongClickListener { _, _, pos, _ -> sessionMenu(items[pos].first, items[pos].second); true }
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED)
