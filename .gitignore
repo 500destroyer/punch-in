@@ -4,3 +4,6 @@ app/build/
 local.properties
 *.iml
 .idea/
+app/keystore.properties
+*.keystore
+*.jks

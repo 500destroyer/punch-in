@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -15,12 +17,17 @@ android {
         versionName = "1.3"
     }
 
+    // La clave de firma NO está en el repositorio: va en app/keystore.properties + app/casero.keystore (locales).
+    val firma = Properties().apply {
+        val f = file("keystore.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+    }
     signingConfigs {
-        create("casero") {
-            storeFile = file("casero.keystore")
-            storePassword = "punchcasero"
-            keyAlias = "casero"
-            keyPassword = "punchcasero"
+        if (firma.isNotEmpty()) create("casero") {
+            storeFile = file(firma.getProperty("storeFile"))
+            storePassword = firma.getProperty("storePassword")
+            keyAlias = firma.getProperty("keyAlias")
+            keyPassword = firma.getProperty("keyPassword")
         }
     }
 
@@ -29,10 +36,10 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("casero")
+            signingConfig = signingConfigs.findByName("casero")
         }
         debug {
-            signingConfig = signingConfigs.getByName("casero")
+            signingConfig = signingConfigs.findByName("casero")
         }
     }
 
