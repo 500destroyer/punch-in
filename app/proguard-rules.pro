@@ -1,0 +1,3 @@
+-dontwarn javax.sound.**
+-keep class de.sciss.jump3r.mp3.** { *; }
+-keep class de.sciss.jump3r.mpg.** { *; }

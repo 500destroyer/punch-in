@@ -1,0 +1,10 @@
+<resources>
+    <color name="bg">#16161A</color>
+    <color name="panel">#222228</color>
+    <color name="rec">#FF3B47</color>
+    <color name="beat">#5AA9FF</color>
+    <color name="vocal">#FFB547</color>
+    <color name="text">#EDEDF0</color>
+    <color name="muted">#8A8A94</color>
+    <color name="ic_bg">#16161A</color>
+</resources>
