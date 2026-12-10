@@ -38,10 +38,17 @@ class MainActivity : Activity() {
             setBackgroundResource(R.drawable.btn_rec); stateListAnimator = null
             setOnClickListener { pick() }
         }
-        root.addView(TextView(this).apply {
+        val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        head.addView(TextView(this).apply {
             text = "PUNCH IN"; textSize = 26f; setTextColor(Color.WHITE)
             typeface = android.graphics.Typeface.DEFAULT_BOLD; setPadding(0, dp(6f), 0, dp(12f))
+        }, LinearLayout.LayoutParams(0, -2, 1f))
+        head.addView(TextView(this).apply {
+            text = "v" + Updater.currentVersion(this@MainActivity).second + "  ⟳"
+            textSize = 13f; setTextColor(Color.parseColor("#8A8A94")); setPadding(dp(10f), dp(10f), 0, dp(10f))
+            setOnClickListener { Updater.check(this@MainActivity, manual = true) }
         })
+        root.addView(head)
         root.addView(importBtn, LinearLayout.LayoutParams(-1, dp(60f)))
         root.addView(TextView(this).apply {
             text = "Desde Telegram: en el audio pulsa ⋮ → Compartir → PUNCH IN, o guárdalo en Descargas y pulsa Importar"
@@ -62,6 +69,7 @@ class MainActivity : Activity() {
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED)
             requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), 1)
         handleIntent(intent)
+        Updater.check(this, manual = false)
     }
 
     override fun onNewIntent(intent: Intent) {

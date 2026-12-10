@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PUNCH IN · descargar</title>
+<link rel="icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#14201A; --txt:#ECE5D3; --suave:#A8B3A0; --verde:#8DC63F; --madera:#B07F52; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font-family:"Bricolage Grotesque",system-ui,sans-serif;
+         display:flex; justify-content:center; padding:32px 18px 48px; line-height:1.5; }
+  main { max-width:440px; width:100%; }
+  .cab { display:flex; gap:16px; align-items:center; margin-bottom:22px; }
+  .cab img { width:84px; height:84px; border-radius:20px; box-shadow:0 0 34px rgba(255,120,30,.35); }
+  h1 { font-size:2rem; font-weight:800; margin:0; letter-spacing:.02em; }
+  .ver { color:var(--suave); margin:0; }
+  a.boton { display:block; text-align:center; background:var(--verde); color:#14201A; font-weight:800; font-size:1.2rem;
+            padding:18px; border-radius:14px; text-decoration:none; margin:8px 0 6px; }
+  a.boton:active { transform:scale(.98); }
+  .peso { text-align:center; color:var(--suave); font-size:.9rem; margin:0 0 26px; }
+  h2 { font-size:1.05rem; color:var(--madera); margin:26px 0 8px; }
+  ol { padding-left:22px; margin:0; } li { margin:6px 0; }
+  .notas { background:rgba(236,229,211,.06); border-radius:12px; padding:12px 14px; color:var(--suave); }
+  footer { margin-top:34px; color:var(--suave); font-size:.85rem; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <div class="cab">
+    <img src="icono.png" alt="">
+    <div><h1>PUNCH IN</h1><p class="ver" id="ver">Android</p></div>
+  </div>
+
+  <a class="boton" href="PUNCH-IN.apk" id="bajar">Descargar APK</a>
+  <p class="peso">Bocetos de voz con punch-in sobre tus beats</p>
+
+  <div class="notas" id="notas" hidden></div>
+
+  <h2>Instalar</h2>
+  <ol>
+    <li>Pulsa <b>Descargar APK</b>.</li>
+    <li>Abre el archivo descargado (en la notificación o en Descargas).</li>
+    <li>La primera vez Android pide permiso para "instalar apps desconocidas" desde el navegador: actívalo y vuelve atrás.</li>
+    <li>Pulsa <b>Instalar</b>. Si ya la tenías, se actualiza encima sin perder tus sesiones.</li>
+  </ol>
+
+  <h2>Actualizaciones</h2>
+  <p>La app mira esta página al abrirse y te avisa si hay una versión nueva. También puedes tocar el número de versión arriba a la derecha.</p>
+
+  <footer>500world.es</footer>
+</main>
+<script>
+fetch('version.json?t=' + Date.now()).then(r => r.json()).then(v => {
+  document.getElementById('ver').textContent = 'Versión ' + v.versionName + ' · Android 10 o superior';
+  document.getElementById('bajar').textContent = 'Descargar APK ' + v.versionName;
+  if (v.notas) { const n = document.getElementById('notas'); n.textContent = 'Novedades: ' + v.notas; n.hidden = false; }
+}).catch(() => {});
+</script>
+</body>
+</html>
