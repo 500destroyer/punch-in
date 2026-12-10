@@ -10,8 +10,8 @@ import java.net.URL
 
 /** Mira en 500world.es si hay una versión nueva y ofrece descargarla. */
 object Updater {
-    const val PAGE = "https://500world.es/punchin/"
-    private const val INFO = "https://500world.es/punchin/version.json"
+    const val PAGE = "https://github.com/500destroyer/punch-in/releases/latest"
+    private const val INFO = "https://raw.githubusercontent.com/500destroyer/punch-in/main/web/punchin/version.json"
 
     fun currentVersion(a: Activity): Pair<Long, String> {
         val pi = a.packageManager.getPackageInfo(a.packageName, 0)
