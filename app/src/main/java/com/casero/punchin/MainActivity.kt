@@ -40,7 +40,7 @@ class MainActivity : Activity() {
         }
         root.addView(importBtn, LinearLayout.LayoutParams(-1, dp(60f)))
         root.addView(TextView(this).apply {
-            text = "Desde Telegram: en el audio pulsa ⋮ → Compartir → Punch Casero, o guárdalo en Descargas y pulsa Importar"
+            text = "Desde Telegram: en el audio pulsa ⋮ → Compartir → PUNCH IN, o guárdalo en Descargas y pulsa Importar"
             textSize = 12f; setTextColor(Color.parseColor("#8A8A94")); gravity = Gravity.CENTER
             setPadding(0, dp(6f), 0, dp(10f))
         })

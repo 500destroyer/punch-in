@@ -377,7 +377,7 @@ class SessionActivity : Activity(), AudioEngine.Listener {
                 val values = ContentValues().apply {
                     put(MediaStore.Audio.Media.DISPLAY_NAME, fileName)
                     put(MediaStore.Audio.Media.MIME_TYPE, "audio/mpeg")
-                    put(MediaStore.Audio.Media.RELATIVE_PATH, Environment.DIRECTORY_MUSIC + "/PunchCasero")
+                    put(MediaStore.Audio.Media.RELATIVE_PATH, Environment.DIRECTORY_MUSIC + "/PunchIn")
                     put(MediaStore.Audio.Media.IS_PENDING, 1)
                 }
                 val uri = contentResolver.insert(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, values)
@@ -410,7 +410,7 @@ class SessionActivity : Activity(), AudioEngine.Listener {
                 ui.post {
                     pd.dismiss()
                     AlertDialog.Builder(this).setTitle("MP3 listo")
-                        .setMessage("Guardado en Música/PunchCasero/$fileName")
+                        .setMessage("Guardado en Música/PunchIn/$fileName")
                         .setPositiveButton("Compartir") { _, _ ->
                             val send = Intent(Intent.ACTION_SEND).apply {
                                 type = "audio/mpeg"
